@@ -42,13 +42,13 @@ jobs:
             uname: amd64
 
           - name: arm64
-            qemu: aarch64
+            qemu: arm
 
         exclude:
           - version: '12.2'
             architecture:
               name: arm64
-              qemu: aarch64
+              qemu: arm
 
         include:
           - version: '12.4'
@@ -56,7 +56,7 @@ jobs:
             expected_hostname: ''
             architecture:
               name: arm64
-              qemu: aarch64
+              qemu: arm
 
           - version: '12.4'
             expected_hostname: runnervmg1sw1.local
@@ -69,21 +69,21 @@ jobs:
             expected_hostname: runnervmg1sw1.local
             architecture:
               name: riscv64
-              qemu: riscv64
+              qemu: riscv
               uname: riscv
 
           - version: '15.1'
             expected_hostname: runnervmg1sw1.local
             architecture:
               name: riscv64
-              qemu: riscv64
+              qemu: riscv
               uname: riscv
 
           - version: '15.2'
             expected_hostname: runnervmg1sw1.local
             architecture:
               name: riscv64
-              qemu: riscv64
+              qemu: riscv
               uname: riscv
 
     steps:
