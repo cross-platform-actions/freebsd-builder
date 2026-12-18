@@ -34,6 +34,7 @@ jobs:
           - '14.5'
           - '15.0'
           - '15.1'
+          - '15.2'
 
         architecture:
           - name: x86-64
@@ -72,6 +73,13 @@ jobs:
               uname: riscv
 
           - version: '15.1'
+            expected_hostname: runnervmg1sw1.local
+            architecture:
+              name: riscv64
+              qemu: riscv64
+              uname: riscv
+
+          - version: '15.2'
             expected_hostname: runnervmg1sw1.local
             architecture:
               name: riscv64
