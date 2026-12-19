@@ -52,7 +52,7 @@ jobs:
 
         include:
           - version: '12.4'
-            copy_from_previous_release: true
+            copy_from_release: v0.5.0
             expected_hostname: ''
             architecture:
               name: arm64
@@ -64,6 +64,30 @@ jobs:
               name: x86-64
               qemu: x86
               uname: amd64
+
+          - version: '13.0'
+            copy_from_release: v0.17.0
+            architecture:
+              name: arm64
+              qemu: arm
+
+          - version: '13.1'
+            copy_from_release: v0.17.0
+            architecture:
+              name: arm64
+              qemu: arm
+
+          - version: '13.2'
+            copy_from_release: v0.17.0
+            architecture:
+              name: arm64
+              qemu: arm
+
+          - version: '13.3'
+            copy_from_release: v0.17.0
+            architecture:
+              name: arm64
+              qemu: arm
 
           - version: '15.0'
             expected_hostname: runnervmg1sw1.local
@@ -118,7 +142,7 @@ jobs:
       #     limit-access-to-actor: true
 
       - name: Build Image
-        if: '!matrix.copy_from_previous_release'
+        if: '!matrix.copy_from_release'
         env:
           PACKER_LOG: 1
           # Authenticate `packer init`'s plugin download. Unauthenticated GitHub
@@ -131,13 +155,13 @@ jobs:
             -var 'headless=true'
 
       - name: Copy from previous release
-        if: matrix.copy_from_previous_release
+        if: matrix.copy_from_release
         run: |
           curl -O -L \
             --retry 3 \
             --create-dirs \
             --output-dir output \
-            https://github.com/cross-platform-actions/freebsd-builder/releases/download/v0.5.0/freebsd-${{ matrix.version }}-${{ matrix.architecture.name }}.qcow2
+            https://github.com/cross-platform-actions/freebsd-builder/releases/download/${{ matrix.copy_from_release }}/freebsd-${{ matrix.version }}-${{ matrix.architecture.name }}.qcow2
 
       - name: Start Local HTTP Server
         run: python3 -m http.server 8080 --directory output &
