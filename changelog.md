@@ -8,6 +8,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - Add support for FreeBSD 15.2
 
+### Changed
+- Increase the disk to 256 GB, more than a runner has free, so a job runs out
+    of space on the runner, where the action detects it, before it does in the
+    VM
+
 ## [0.17.0] - 2026-09-12
 ### Added
 - Add support for FreeBSD 14.5

@@ -51,7 +51,7 @@ variable "cpus" {
 }
 
 variable "disk_size" {
-  default     = "12G"
+  default     = "256G"
   type        = string
   description = "The size in bytes of the hard disk of the VM"
 }
@@ -213,7 +213,7 @@ locals {
   //   vtbd0 = install disk (index 0)
   //   vtbd1 = install ISO (index 1), mounted as the cd9660 root (kernel_append)
   drive_qemuargs = var.iso_local_path != "" ? [
-    ["-drive", "file=output/${local.vm_name},if=virtio,index=0,cache=writeback,discard=ignore,format=qcow2"],
+    ["-drive", "file=output/${local.vm_name},if=virtio,index=0,cache=writeback,discard=unmap,detect-zeroes=unmap,format=qcow2"],
     ["-drive", "file=${var.iso_local_path},if=virtio,index=1,media=cdrom"]
   ] : []
 }
@@ -224,11 +224,13 @@ source "qemu" "qemu" {
   memory       = var.memory
   net_device   = "virtio-net"
 
-  disk_compression = true
-  disk_interface   = "virtio"
-  disk_size        = var.disk_size
-  format           = "qcow2"
-  cdrom_interface  = var.cdrom_interface
+  disk_compression   = true
+  disk_detect_zeroes = "unmap"
+  disk_discard       = "unmap"
+  disk_interface     = "virtio"
+  disk_size          = var.disk_size
+  format             = "qcow2"
+  cdrom_interface    = var.cdrom_interface
 
   headless            = var.headless
   use_default_display = var.use_default_display

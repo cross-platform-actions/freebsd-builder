@@ -59,12 +59,21 @@ set_hostname() {
   sysrc hostname='runnervmg1sw1.local'
 }
 
+enable_trim() {
+  local root_device=$(df / | awk 'NR == 2 { print $1 }')
+  mount -u -o ro "$root_device" /
+  tunefs -t enable "$root_device"
+  mount -u -o reload "$root_device" /
+  mount -u -o rw "$root_device" /
+}
+
 configure_network
 configure_ssh
 configure_root_user
 configure_timezone
 configure_ntpd
 set_hostname
+enable_trim
 
 if [ "$(uname -p)" = "riscv64" ]; then
   # On riscv64 the installer boots from the ISO in single-user mode.

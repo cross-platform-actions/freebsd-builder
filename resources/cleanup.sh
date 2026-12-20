@@ -9,11 +9,6 @@ cleanup() {
   fi
 }
 
-minimize_disk() {
-  dd if=/dev/zero of=/EMPTY bs=1M || :
-  rm /EMPTY
-}
-
 minimize_swap() {
   local swap_device=$(swapctl -l | awk '!/^Device/ { print $1 }')
   if [ -n "$swap_device" ]; then
@@ -23,5 +18,4 @@ minimize_swap() {
 }
 
 cleanup
-minimize_disk
 minimize_swap
