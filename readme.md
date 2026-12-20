@@ -46,6 +46,8 @@ The following architectures and versions are supported:
 
 * [Packer](https://www.packer.io) 1.9.1 or later
 * [QEMU](https://qemu.org)
+* [zstd](https://facebook.github.io/zstd)
+* [GNU tar](https://www.gnu.org/software/tar), available as `gtar` or `tar`
 
 ### Building
 
@@ -62,8 +64,9 @@ The following architectures and versions are supported:
     Where `<version>` and `<architecture>` are the any of the versions or
     architectures available in the above table.
 
-The above command will build the VM image and the resulting disk image will be
-at the path: `output/freebsd-<version>-<architecture>.qcow2`.
+The above command will build the VM image and the result will be at the path:
+`output/freebsd-<version>-<architecture>.tar.zst`. It's a zstd compressed tar
+holding the raw disk image, `disk.img`.
 
 ## Contributing
 

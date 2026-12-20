@@ -126,6 +126,8 @@ jobs:
           curl \
           python3 \
           libarchive-tools \
+          qemu-utils \
+          zstd \
           qemu-system-${{ matrix.architecture.qemu }}
 
           if [ -f /usr/share/qemu-efi-aarch64/QEMU_EFI.fd ]; then
@@ -157,11 +159,13 @@ jobs:
       - name: Copy from previous release
         if: matrix.copy_from_release
         run: |
-          curl -O -L \
+          curl -f -O -L \
             --retry 3 \
             --create-dirs \
             --output-dir output \
             https://github.com/cross-platform-actions/freebsd-builder/releases/download/${{ matrix.copy_from_release }}/freebsd-${{ matrix.version }}-${{ matrix.architecture.name }}.qcow2
+
+          ./bundle.sh 'output/freebsd-${{ matrix.version }}-${{ matrix.architecture.name }}.qcow2'
 
       - name: Start Local HTTP Server
         run: python3 -m http.server 8080 --directory output &
@@ -175,7 +179,7 @@ jobs:
           operating_system: freebsd
           architecture: ${{ matrix.architecture.name }}
           version: '${{ matrix.version }}'
-          image_url: http://localhost:8080/freebsd-${{ matrix.version }}-${{ matrix.architecture.name }}.qcow2
+          image_url: http://localhost:8080/freebsd-${{ matrix.version }}-${{ matrix.architecture.name }}.tar.zst
           shutdown_vm: false
           shell: bash
           run: |

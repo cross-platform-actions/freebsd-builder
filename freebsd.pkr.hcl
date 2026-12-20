@@ -224,7 +224,6 @@ source "qemu" "qemu" {
   memory       = var.memory
   net_device   = "virtio-net"
 
-  disk_compression   = true
   disk_detect_zeroes = "unmap"
   disk_discard       = "unmap"
   disk_interface     = "virtio"
@@ -329,5 +328,9 @@ build {
   provisioner "shell" {
     script          = "resources/cleanup.sh"
     execute_command = "chmod +x {{ .Path }}; env {{ .Vars }} {{ .Path }}"
+  }
+
+  post-processor "shell-local" {
+    inline = ["./bundle.sh output/${local.vm_name}"]
   }
 }

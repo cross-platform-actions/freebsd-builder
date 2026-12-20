@@ -3,7 +3,7 @@
 ## Project Overview
 
 This is a **Packer + QEMU infrastructure project** that builds FreeBSD VM disk images
-(qcow2) for the [cross-platform-actions/action](https://github.com/cross-platform-actions/action)
+(raw, in a zstd compressed tar) for the [cross-platform-actions/action](https://github.com/cross-platform-actions/action)
 GitHub Action. The codebase consists of shell scripts, HashiCorp Configuration Language
 (HCL) files, and CI YAML. There is no application-level code (no TypeScript, JavaScript,
 Python, etc.).
@@ -27,7 +27,10 @@ This runs `packer init .` then `packer build` with layered variable files:
 2. `var_files/<architecture>.pkrvars.hcl` (arch-specific: QEMU binary, CPU type, firmware)
 3. `var_files/<version>/<architecture>.pkrvars.hcl` (version-specific: ISO checksum)
 
-Output: compressed qcow2 image in `output/`.
+Packer produces a qcow2, which its `shell-local` post-processor converts with
+`bundle.sh` to `output/freebsd-<version>-<architecture>.tar.zst`: a zstd
+compressed tar holding the raw `disk.img`. Images copied from earlier releases
+in CI go through `bundle.sh` too.
 
 ### Validate Packer template
 
@@ -167,7 +170,7 @@ var_files/
 
 ### Release Process
 
-- Tags matching `v*` trigger draft GitHub Releases with qcow2 artifacts
+- Tags matching `v*` trigger draft GitHub Releases with `.tar.zst` artifacts
 - One artifact per version/architecture combination
 
 ## Adding a New FreeBSD Version

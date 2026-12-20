@@ -12,6 +12,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Increase the disk to 256 GB, more than a runner has free, so a job runs out
     of space on the runner, where the action detects it, before it does in the
     VM
+- Distribute every image as `freebsd-<version>-<architecture>.tar.zst`, a zstd
+    compressed tar holding a raw `disk.img`, instead of as qcow2. qcow2's own
+    compression has to keep the image writable, so it compresses worse than a
+    solid stream: the 13.0 ARM64 image goes from 375 MiB to 203 MiB. The images
+    copied from earlier releases are converted the same way
+    ([action#151](https://github.com/cross-platform-actions/action/issues/151))
 
 ## [0.17.0] - 2026-09-12
 ### Added
